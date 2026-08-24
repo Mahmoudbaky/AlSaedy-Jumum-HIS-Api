@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Class-based dark mode (next-themes puts .dark on <html>) instead of Tailwind's
+   default prefers-color-scheme, so the in-app toggle can override the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+  --color-text-fainter: var(--text-fainter);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-border-dashed: var(--border-dashed);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-subtle-2: var(--subtle-2);
+  --color-chip-active: var(--chip-active);
+  --color-chip-active-foreground: var(--chip-active-foreground);
+
+  --color-method-get: var(--method-get);
+  --color-method-post: var(--method-post);
+  --color-method-put: var(--method-put);
+  --color-method-delete: var(--method-delete);
+
+  --color-status-stable-fg: var(--status-stable-fg);
+  --color-status-stable-bg: var(--status-stable-bg);
+  --color-status-beta-fg: var(--status-beta-fg);
+  --color-status-beta-bg: var(--status-beta-bg);
+  --color-status-deprecated-fg: var(--status-deprecated-fg);
+  --color-status-deprecated-bg: var(--status-deprecated-bg);
+
+  --color-code-bg: var(--code-bg);
+  --color-code-panel-bg: var(--code-panel-bg);
+  --color-code-border: var(--code-border);
+  --color-code-text: var(--code-text);
+  --color-code-text-dim: var(--code-text-dim);
+  --color-code-accent: var(--code-accent);
+  --color-code-success: var(--code-success);
+
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-pill: 20px;
+
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--card-shadow-hover);
+}
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0e7490;
+  --primary-hover: #155e75;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+  --text-fainter: #94a3b8;
+  --accent: #e0f2f6;
+  --accent-foreground: #0e7490;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --border-soft: #e8edf2;
+  --border-dashed: #d7dee6;
+  --input: #e2e8f0;
+  --ring: #0e7490;
+  --subtle-2: #eef2f6;
+  --chip-active: #0f172a;
+  --chip-active-foreground: #ffffff;
+
+  --method-get: #2563eb;
+  --method-post: #16a34a;
+  --method-put: #d97706;
+  --method-delete: #dc2626;
+
+  --status-stable-fg: #166534;
+  --status-stable-bg: #dcfce7;
+  --status-beta-fg: #a16207;
+  --status-beta-bg: #fef3c7;
+  --status-deprecated-fg: #b91c1c;
+  --status-deprecated-bg: #fee2e2;
+
+  --code-bg: #0b1120;
+  --code-panel-bg: #0f172a;
+  --code-border: #1e293b;
+  --code-text: #cbd5e1;
+  --code-text-dim: #a5b4c4;
+  --code-accent: #7dd3fc;
+  --code-success: #4ade80;
+
+  --card-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.25);
+  --card-shadow-hover: 0 8px 24px -12px rgba(14, 116, 144, 0.4);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --scrollbar-thumb: #334155;
+  --scrollbar-thumb-hover: #475569;
+
+  --background: #0b1220;
+  --foreground: #e6edf7;
+  --card: #111a2b;
+  --card-foreground: #e6edf7;
+  --popover: #131d30;
+  --popover-foreground: #e6edf7;
+  /* Cyan lightens on dark so it stays readable as both a fill and link text;
+     its foreground flips to near-black to keep AA contrast on the fill. */
+  --primary: #22d3ee;
+  --primary-hover: #67e8f9;
+  --primary-foreground: #04222c;
+  --secondary: #1b2740;
+  --secondary-foreground: #e6edf7;
+  --muted: #0f1829;
+  --muted-foreground: #8b9cb3;
+  --text-muted: #c3cfdf;
+  --text-faint: #94a5bb;
+  --text-fainter: #6b7d94;
+  --accent: #0d3a47;
+  --accent-foreground: #67e8f9;
+  --destructive: #f87171;
+  --destructive-foreground: #2a0b0b;
+  --border: #24314a;
+  --border-soft: #1d2840;
+  --border-dashed: #33415c;
+  --input: #2c3a54;
+  --ring: #22d3ee;
+  --subtle-2: #18233a;
+  --chip-active: #e6edf7;
+  --chip-active-foreground: #0b1220;
+
+  --method-get: #60a5fa;
+  --method-post: #4ade80;
+  --method-put: #fbbf24;
+  --method-delete: #f87171;
+
+  --status-stable-fg: #86efac;
+  --status-stable-bg: #14351f;
+  --status-beta-fg: #fcd34d;
+  --status-beta-bg: #3a2c0c;
+  --status-deprecated-fg: #fca5a5;
+  --status-deprecated-bg: #3d1616;
+
+  /* The code panes were already dark in light mode; nudge them so they read as
+     part of the dark surface stack instead of a floating black rectangle. */
+  --code-bg: #080e1a;
+  --code-panel-bg: #0d1626;
+  --code-border: #1e2b42;
+  --code-text: #d3dceb;
+  --code-text-dim: #93a3b8;
+  --code-accent: #7dd3fc;
+  --code-success: #4ade80;
+
+  --card-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --card-shadow-hover: 0 8px 24px -12px rgba(34, 211, 238, 0.35);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--primary-hover);
+  }
+  code,
+  pre {
+    @apply font-mono;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+    background-clip: padding-box;
+  }
+}
